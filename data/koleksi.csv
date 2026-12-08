@@ -1,1 +1,71 @@
 kode,judul,pengarang,jenis,stok_total,stok_tersedia
+K001,Python Crash Cource,Eric Matthes,umum,5,5
+K002,Ethics for the Information Age,Michael J.Quinn,umum,2,2
+K003,National Geographic Indonesia,Redaksi National Geographic Indonesia,majalah,10,10
+K004,Think Python,Allen B. Downey,umum,9,9
+K005,Introducing Python,Bill Lubanovic,umum,8,8
+K006,Practical Programming,"Paul Gries, Jennifer CAmpbell, Jason Montojo",umum,4,4
+K007,Kamus Besar Bahasa Indonesia,Badan Pengembangan dan Pembinaan Bahasa,referensi,30,30
+K008,Bumi,Tere Liye,umum,12,12
+K009,Perahu Kertas,Dee Lestari,umum,6,6
+K010,The Alchemist,Paulo Coelho,umum,5,5
+K011,Pedoman Umum Ejaan Bahasa Indonesia,Badan Pengembangan dan Pembinaan Bahasa,referensi,18,18
+K012,Cantik Itu Luka,Eka Kurniawan,umum,13,13
+K013,Tempo,Tempo Inti Media,majalah,5,5
+K014,Bobo,Kompas Gramedia,majalah,6,6
+K015,Para Priyayi,Umar Kayam,umum,4,4
+K016,Jalan Tak Ada Ujung,Mochtar Lubis,umum,6,6
+K017,The Soul of a New Machine,Tracy Kidder,umum,8,8
+K018,Laskar Pelangi,Andrea Hirata,umum,6,6
+K019,Negeri 5 Menara,Ahmad Fuadi,umum,9,9
+K020,Ronggeng Dukuh Paruk,Ahmad Tohari,umum,9,9
+K021,Filosofi Teras,Henry Manampiring,umum,9,9
+K022,Rich Dad Poor Dad,Robert T.Kiyosaki,umum,7,7
+K023,Operating System Concepts,Abraham Silberschatz,referensi,9,9
+K024,The Little Prince,Antoine de Saint-Exupery,umum,19,19
+K025,1984,George Orwell,umum,4,4
+K026,Harry Potter and the Sorcerer's Stone,J.K Rowling,umum,17,17
+K027,"Harry Potter and the Philosopher's Stone, 1997",J.K Rowling,umum,15,15
+K028,"Harry Potter and the Chamber of Secrets, 1998",J.K Rowling,umum,18,18
+K029,"Harry Potter and the Prisoner of Azkaban,1999",J.K Rowling,umum,14,14
+K030,"Harry Potter and the Goblet of Fire, 2000",J.K Rowling,umum,16,16
+K031,"Harry Potter and the Order of the Phoenix, 2003",J.K Rowling,umum,23,23
+K032,"Harry Potter and the Half-Blood Prince, 2005",J.K Rowling,umum,22,22
+K033,"Harry Potter and the Deathly Hallows, 2007",J.K Rowling,umum,19,19
+K034,Percy Jackson The Lightning Thief,Rick Riordan,umum,4,4
+K035,Percy Jackson The Sea of Monsters,Rick Riordan,umum,8,8
+K036,Percy Jackson The Titan's Curse,Rick Riordan,umum,11,11
+K037,Percy Jackson The Battle of the Labyrinth,Rick Riordan,umum,19,19
+K038,Percy Jackson The Last Olympian,Rick Riordan,umum,8,8
+K039,Percy Jackson The Chalice of the Gods,Rick Riordan,umum,17,17
+K040,Percy Jackson Wrath of the Triple Goddess,Rick Riordan,umum,8,8
+K041,Percy Jackson The Lost Hero,Rick Riordan,umum,7,7
+K042,Percy Jackson The Son of Neptune,Rick Riordan,umum,9,9
+K043,Percy Jackson The Mark Of Athena,Rick Riordan,umum,19,19
+K044,Percy Jackson The House of Hades,Rick Riordan,umum,9,9
+K045,Percy Jackson The Blood of Olympus,Rick Riordan,umum,18,18
+K046,Percy Jackson The Hidden Oracle,Rick Riordan,umum,8,8
+K047,Percy Jackson The Dark Prophecy,Rick Riordan,umum,7,7
+K048,Percy Jackson The Burning Maze,Rick Riordan,umum,11,11
+K049,Percy Jackson The Tyrant's Tomb,Rick Riordan,umum,9,9
+K050,Percy Jackson The Tower of Nero,Rick Riordan,umum,17,17
+K051,Oxford Advanced Learner's Dictionary,John M.Echols and Hassan Shadily,referensi,11,11
+K052,Thesaurus Bahasa Indonesia,Eko Endarmoko,referensi,39,39
+K053,Ensiklopedi Nasional Indonesia,Cipta Adi Pustaka,referensi,40,40
+K054,Horizon,Yayasan Indonesia,majalah,9,9
+K055,Database System Concepts,Abraham Silberschatz,referensi,19,19
+K056,Computer Networks,Andrew S. Tanenbaum,referensi,19,19
+K057,Modern Operating Systems,Andrew S. Tanenabum,referensi,17,17
+K058,The Pragmatic Programmer,Andrew Hunt and David Thomas,referensi,8,8
+K059,Clean Code,Robert C. Martin,referensi,9,9
+K060,Design Patterns,Erich Gamma,referensi,17,17
+K061,The Structure of Scientific Revolutions,Thomas S. Kuhn,referensi,8,8
+K062,The Mythical Man-Month,Fredrick P. Brooks Jr,umum,6,6
+K063,The Design of Everyday Things,Don Norman,umum,4,4
+K064,Cerita dari Blora,Pramoedya Ananta Toer,umum,9,9
+K065,Dead Simple Python for Data Analysis,Wes Mckinney,referensi,50,50
+K066,Problem Solving with Algorithms and Data Structures Using Python,Michael T. Goodrich,referensi,19,19
+K067,Grokking Algorithms,Aditya Bhargava,referensi,55,55
+K068,Eloquent JavaScript,Marjin Haverbeke,referensi,17,17
+K069,Pro Git,Scott Chacon and Ben Straub,referensi,7,7
+K070,The Self-Taught Programmer,Cory Althoff,referensi,19,19

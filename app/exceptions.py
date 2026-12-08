@@ -1,7 +1,5 @@
-"""Exception khusus aturan bisnis perpustakaan."""
-
 class PerpustakaanError(Exception):
-    """Induk semua kesalahan aturan bisnis."""
+    pass
 
 class AnggotaNonaktifError(PerpustakaanError): 
     pass      
@@ -10,10 +8,10 @@ class StokHabisError(PerpustakaanError):
     pass            
 
 class BatasPinjamError(PerpustakaanError): 
-    pass      
+    pass          
 
 class PinjamanGandaError(PerpustakaanError): 
-    pass    
+    pass        
 
 class PerpanjanganError(PerpustakaanError): 
     pass     
@@ -25,13 +23,13 @@ class ValidasiError(PerpustakaanError):
     pass
 
 class DataTerpakaiError(PerpustakaanError): 
-    pass     
-    
-class AutentikasiError(PerpustakaanError): 
-    pass         
+    pass
 
-class AksesDitolakError(PerpustakaanError): 
-    pass         
+class AutentikasiError(PerpustakaanError):
+    pass 
 
-class PengajuanError(PerpustakaanError): 
-    pass            
+class AksesDitolakError(PerpustakaanError):
+    pass
+
+class PengajuanError(PerpustakaanError):
+    pass

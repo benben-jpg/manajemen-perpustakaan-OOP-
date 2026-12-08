@@ -1,31 +1,22 @@
-"""Pintu masuk antarmuka: login/registrasi, lalu menu sesuai role."""
-from app.cli.base import MenuDasar
-from app.cli.menu_admin import MenuAdmin
-from app.cli.menu_pengguna import MenuPengguna
-from app.cli.tampilan import baris_pilihan, kotak
+from app.cli.dasar import Terminal
 
-MENU_PERAN = {"admin": MenuAdmin, "pengguna": MenuPengguna}
 
-class AplikasiCLI(MenuDasar):
-    def __init__(self, auth_service, koleksi_service, anggota_service, peminjaman_service, pengajuan_service):
-        self._auth = auth_service
-        self._layanan = (koleksi_service, anggota_service, peminjaman_service, pengajuan_service)
-
-    def _login(self):
-        akun = self._auth.login(self.baca_input("Username"), self.baca_password("Password"))
-        MENU_PERAN[akun.peran()](akun, *self._layanan, self._auth).jalankan()
-
-    def _daftar(self):
-        akun = self._auth.daftar_pengguna(self.baca_input("Nama lengkap"),
-                                          self.baca_input("Jenis (mahasiswa/dosen/umum)"),
-                                          self.baca_input("Username"), self.baca_password("Password"))
-        print(f"Pendaftaran berhasil. ID anggota Anda: {akun.id_anggota}. Silakan login.")
+class MenuCLI:
+    def __init__(self, menu_masuk, buat_menu_admin, buat_menu_user, terminal=None):
+        self._masuk = menu_masuk
+        self._buat_admin = buat_menu_admin
+        self._buat_user = buat_menu_user
+        self._t = terminal or Terminal()
 
     def jalankan(self):
-        while True:
-            print("\n" + kotak("SISTEM MANAJEMEN PERPUSTAKAAN", baris_pilihan(["Login", "Daftar sebagai anggota baru"])))
-            p = self.baca_input("Pilih")
-            if p == "0": print("Sampai jumpa."); return
-            if p == "1": self._aman(self._login)
-            elif p == "2": self._aman(self._daftar)
-            else: print("Pilihan tidak valid.")
+        try:
+            while True:
+                akun = self._masuk.jalankan()
+                if akun is None:
+                    break
+                menu = self._buat_admin(akun) if akun.admin() else self._buat_user(akun)
+                menu.jalankan()
+                print(f"\nAnda telah keluar ({akun.username}).")
+        except (KeyboardInterrupt, EOFError):
+            print()
+        print("Terima kasih. Semua perubahan sudah tersimpan di file CSV.")
