@@ -1,4 +1,3 @@
-"""Titik masuk aplikasi perpustakaan. Jalankan: python main.py"""
 import sys
 from pathlib import Path
 
