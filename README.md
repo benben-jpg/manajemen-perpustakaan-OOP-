@@ -7,7 +7,6 @@ di file CSV. Menerapkan enkapsulasi, pewarisan, polimorfisme, abstraksi, dan pri
 
 ```
 python main.py          # Python 3.9+
-python -m unittest discover -s tests
 ```
 
 Pemakaian pertama: jika belum ada akun admin, aplikasi meminta Anda membuatnya.
