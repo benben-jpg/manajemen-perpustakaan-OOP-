@@ -1,1 +1,2 @@
 id,id_anggota,kode_koleksi,tgl_pinjam,tgl_jatuh_tempo,tgl_kembali,sudah_diperpanjang,denda,status
+P001,A002,K003,2026-12-08,2026-12-15,2026-12-16,0,5000,dikembalikan
