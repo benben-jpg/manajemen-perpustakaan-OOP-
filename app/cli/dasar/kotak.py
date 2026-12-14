@@ -1,4 +1,3 @@
-"""Penggambar kotak menu: judul di atas, lalu tiap bagian dipisah garis ganda."""
 LEBAR_MIN = 46
 
 
@@ -16,11 +15,9 @@ def kotak(judul, *bagian):
 
 
 def baris_statistik(pasangan):
-    """[('Total Koleksi', 125), ...] -> baris dengan titik dua yang sejajar."""
     lebar = max(len(label) for label, _ in pasangan)
     return [f"{label:<{lebar}} : {nilai}" for label, nilai in pasangan]
 
 
 def baris_pilihan(opsi, label_keluar):
-    """opsi: dict {nomor: (label, fungsi)} -> ['1. Label', ..., '0. Keluar']."""
     return [f"{nomor}. {label}" for nomor, (label, _) in opsi.items()] + [f"0. {label_keluar}"]

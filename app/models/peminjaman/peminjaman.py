@@ -42,7 +42,7 @@ class Peminjaman:
     def terlambat(self, tgl):
         return self.aktif() and self.hari_terlambat(tgl) > 0
 
-    def perpanjang(self, tambahan_hari=7, tgl=None):     # B8
+    def perpanjang(self, tambahan_hari=7, tgl=None):    
         if tambahan_hari <= 0:
             raise ValidasiError("Tambahan hari perpanjangan harus lebih dari 0.")
         tgl = tgl or date.today()
@@ -55,7 +55,7 @@ class Peminjaman:
         self.__tgl_jatuh_tempo += timedelta(days=tambahan_hari)
         self.__sudah_diperpanjang = True
 
-    def hitung_denda(self, tgl, tarif):                  # B7
+    def hitung_denda(self, tgl, tarif):               
         return self.hari_terlambat(tgl) * tarif
 
     def selesaikan(self, tgl, tarif):

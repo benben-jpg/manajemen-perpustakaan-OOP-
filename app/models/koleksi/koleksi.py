@@ -55,12 +55,12 @@ class Koleksi(ABC):
     def tersedia(self):
         return self.__stok_tersedia > 0
 
-    def kurangi_stok(self):          # B9
+    def kurangi_stok(self):          
         if self.__stok_tersedia <= 0:
             raise ValidasiError("Stok tidak bisa kurang dari 0.")
         self.__stok_tersedia -= 1
 
-    def tambah_stok(self):           # B9
+    def tambah_stok(self):           
         if self.__stok_tersedia >= self.__stok_total:
             raise ValidasiError("Stok tersedia melebihi stok total.")
         self.__stok_tersedia += 1
@@ -72,7 +72,7 @@ class Koleksi(ABC):
             raise ValidasiError(f"Stok total tidak boleh di bawah jumlah yang sedang dipinjam ({dipinjam}).")
         self.__stok_total, self.__stok_tersedia = baru, baru - dipinjam
 
-    def hitung_jatuh_tempo(self, tgl):   # B6
+    def hitung_jatuh_tempo(self, tgl):   
         return tgl + timedelta(days=self.durasi_pinjam())
 
 

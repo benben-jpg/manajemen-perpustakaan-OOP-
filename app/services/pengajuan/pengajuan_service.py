@@ -10,7 +10,6 @@ from app.services.peminjaman import PeminjamanService
 
 
 class PengajuanService:
-    """Anggota mengajukan pinjam; admin menyetujui (jadi peminjaman) atau menolak."""
 
     def __init__(self, pengajuan_repo: Repository, peminjaman_service: PeminjamanService,
                  koleksi_repo: RepositoryBaca, anggota_repo: RepositoryBaca, hari_ini=date.today):
@@ -52,8 +51,6 @@ class PengajuanService:
         return pengajuan
 
     def setujui(self, id_pengajuan, tgl=None):
-        """Jadikan peminjaman. Semua aturan bisnis (stok, batas, nonaktif, ganda) dicek ulang
-        oleh PeminjamanService.pinjam, jadi pengajuan yang tidak lagi layak gagal di sini."""
         tgl = tgl or self._hari_ini()
         pengajuan = self._ambil(id_pengajuan)
         pengajuan.pastikan_menunggu()

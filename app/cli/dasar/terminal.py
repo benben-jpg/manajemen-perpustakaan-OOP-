@@ -40,8 +40,6 @@ class Terminal:
         print("\n" + kotak(judul.upper(), *bagian))
 
     def submenu(self, judul, opsi, label_keluar="Kembali", ringkasan=None):
-        """Loop menu berkotak. `opsi` (dict) dan `ringkasan` (list baris) boleh berupa fungsi
-        tanpa argumen agar isinya (mis. statistik/jumlah) diperbarui setiap menu ditampilkan."""
         while True:
             daftar = opsi() if callable(opsi) else opsi
             statistik = ringkasan() if callable(ringkasan) else ringkasan

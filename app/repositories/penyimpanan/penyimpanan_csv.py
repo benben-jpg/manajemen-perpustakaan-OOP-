@@ -13,7 +13,7 @@ class PenyimpananCsv(Penyimpanan):
         self.nama = self._path.name
         self._path.parent.mkdir(parents=True, exist_ok=True)
         if not self._path.exists() or self._path.stat().st_size == 0:
-            self.tulis([])  # buat file berisi header saja
+            self.tulis([])  
 
     def baca(self):
         with open(self._path, newline="", encoding="utf-8-sig") as f:

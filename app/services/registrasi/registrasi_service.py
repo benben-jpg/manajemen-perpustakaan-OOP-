@@ -2,7 +2,6 @@ from app.keamanan import periksa_sandi
 
 
 class RegistrasiService:
-    """Pendaftaran mandiri: membuat anggota baru sekaligus akun loginnya (username = ID anggota)."""
 
     def __init__(self, anggota_service, akun_service):
         self._anggota = anggota_service

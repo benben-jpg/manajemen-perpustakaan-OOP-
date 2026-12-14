@@ -8,8 +8,7 @@ class AnggotaService:
                  akun_repo: Repository = None):
         self._anggota = anggota_repo
         self._peminjaman = peminjaman_repo
-        self._akun = akun_repo  # opsional: akun login ikut dihapus bersama anggotanya
-
+        self._akun = akun_repo 
     def _ambil(self, id_anggota):
         a = self._anggota.cari(id_anggota)
         if a is None:
@@ -56,7 +55,6 @@ class AnggotaService:
         return a
 
     def hapus(self, id_anggota):
-        """B10: anggota dengan pinjaman aktif tidak boleh dihapus."""
         a = self._ambil(id_anggota)
         if self._peminjaman.aktif_milik(a.id):
             raise DataTerpakaiError(f"Anggota '{a.nama}' masih punya pinjaman aktif, tidak dapat dihapus.")
@@ -65,7 +63,6 @@ class AnggotaService:
             self._akun.hapus(a.id)
 
     def detail(self, id_anggota):
-        """Data anggota beserta pinjaman aktifnya."""
         a = self._ambil(id_anggota)
         return {"anggota": a, "batas_pinjam": a.batas_pinjam(),
                 "pinjaman_aktif": self._peminjaman.aktif_milik(a.id)}

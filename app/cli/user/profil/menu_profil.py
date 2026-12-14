@@ -1,4 +1,3 @@
-"""User: melihat data diri dan mengganti kata sandi sendiri."""
 from app.cli.dasar import Menu
 
 

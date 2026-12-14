@@ -8,7 +8,6 @@ class MenuMasuk:
         self._registrasi = registrasi_service
 
     def jalankan(self):
-        """Kembalikan Akun yang berhasil masuk, atau None bila pengguna memilih keluar."""
         if not self._akun.ada_admin():
             self._buat_admin_pertama()
         while True:

@@ -9,14 +9,14 @@ from app.repositories import Repository, RepositoryBaca, RepositoryPeminjaman
 
 
 class PeminjamanService:
-    TAMBAHAN_HARI = 7  # B8
+    TAMBAHAN_HARI = 7  
 
     def __init__(self, peminjaman_repo: RepositoryPeminjaman, koleksi_repo: Repository,
                  anggota_repo: RepositoryBaca, hari_ini=date.today):
         self._peminjaman = peminjaman_repo
         self._koleksi = koleksi_repo
         self._anggota = anggota_repo
-        self._hari_ini = hari_ini  # dapat diganti saat pengujian
+        self._hari_ini = hari_ini  
 
     def _ambil_anggota(self, id_anggota):
         a = self._anggota.cari(id_anggota)
@@ -36,47 +36,46 @@ class PeminjamanService:
             raise DataTidakDitemukanError(f"Peminjaman dengan ID '{id_peminjaman}' tidak ditemukan.")
         return p
 
-    # ---- proses 1: peminjaman ----
     def pinjam(self, id_anggota, kode_koleksi, tgl_pinjam=None):
         tgl = tgl_pinjam or self._hari_ini()
         anggota = self._ambil_anggota(id_anggota)
         koleksi = self._ambil_koleksi(kode_koleksi)
 
-        if not anggota.aktif:                                              # B1
+        if not anggota.aktif:                                             
             raise AnggotaNonaktifError(f"Anggota '{anggota.nama}' berstatus nonaktif.")
-        if not koleksi.tersedia():                                         # B2
+        if not koleksi.tersedia():                                         
             raise StokHabisError(f"Stok '{koleksi.judul}' sedang habis.")
         aktif = self._peminjaman.aktif_milik(anggota.id)
-        if not anggota.boleh_meminjam(len(aktif)):                         # B3
+        if not anggota.boleh_meminjam(len(aktif)):                        
             raise BatasPinjamError(
                 f"Batas pinjam anggota {anggota.jenis()} adalah {anggota.batas_pinjam()} "
                 f"koleksi, saat ini sudah {len(aktif)}."
             )
-        if any(p.kode_koleksi.upper() == koleksi.kode.upper() for p in aktif):   # B4
+        if any(p.kode_koleksi.upper() == koleksi.kode.upper() for p in aktif):  
             raise PinjamanGandaError(f"'{koleksi.judul}' sedang dipinjam anggota ini dan belum dikembalikan.")
 
         pinjaman = Peminjaman(
             self._peminjaman.buat_kunci_baru("P"), anggota.id, koleksi.kode,
-            tgl, koleksi.hitung_jatuh_tempo(tgl),                          # B6
+            tgl, koleksi.hitung_jatuh_tempo(tgl),                         
         )
-        koleksi.kurangi_stok()                                             # B9
+        koleksi.kurangi_stok()                                             
         self._koleksi.perbarui(koleksi)
         try:
             self._peminjaman.tambah(pinjaman)
         except Exception:
-            koleksi.tambah_stok()  # batalkan perubahan stok agar kedua file tetap sinkron
+            koleksi.tambah_stok()  
             self._koleksi.perbarui(koleksi)
             raise
         return pinjaman
 
-    # ---- proses 2: pengembalian ----
+
     def kembalikan(self, id_peminjaman, tgl_kembali=None):
         tgl = tgl_kembali or self._hari_ini()
         pinjaman = self._ambil_peminjaman(id_peminjaman)
         koleksi = self._ambil_koleksi(pinjaman.kode_koleksi)
 
-        pinjaman.selesaikan(tgl, koleksi.tarif_denda())                    # B7
-        koleksi.tambah_stok()                                              # B9
+        pinjaman.selesaikan(tgl, koleksi.tarif_denda())                    
+        koleksi.tambah_stok()                                              
         self._koleksi.perbarui(koleksi)
         try:
             self._peminjaman.perbarui(pinjaman)
@@ -86,14 +85,12 @@ class PeminjamanService:
             raise
         return pinjaman
 
-    # ---- proses 3: perpanjangan ----
     def perpanjang(self, id_peminjaman, tgl=None):
         pinjaman = self._ambil_peminjaman(id_peminjaman)
-        pinjaman.perpanjang(self.TAMBAHAN_HARI, tgl or self._hari_ini())   # B8
+        pinjaman.perpanjang(self.TAMBAHAN_HARI, tgl or self._hari_ini())   
         self._peminjaman.perbarui(pinjaman)
         return pinjaman
 
-    # ---- pelaporan ----
     def daftar_aktif(self):
         return [p for p in self._peminjaman.muat_semua() if p.aktif()]
 
